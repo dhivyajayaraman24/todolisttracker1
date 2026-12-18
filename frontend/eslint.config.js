@@ -25,8 +25,10 @@ export default [
     languageOptions: {
       globals: {
         __dirname: 'readonly',
+        beforeEach: 'readonly',
         describe: 'readonly',
         expect: 'readonly',
+        jest: 'readonly',
         module: 'readonly',
         require: 'readonly',
         test: 'readonly',
