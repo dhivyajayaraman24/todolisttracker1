@@ -1,0 +1,1222 @@
+{
+  "feature_id": "FEAT-001",
+  "run_id": "4f680e7e5e7f435488e494e5bbe5d41c",
+  "clock_cases": [
+    {
+      "id": "clock-fixed-2026-04-15",
+      "today": "2026-04-15",
+      "yesterday": "2026-04-14",
+      "tomorrow": "2026-04-16"
+    },
+    {
+      "id": "clock-after-due-date-2026-04-17",
+      "today": "2026-04-17",
+      "yesterday": "2026-04-16",
+      "tomorrow": "2026-04-18"
+    }
+  ],
+  "credentials": [
+    {
+      "id": "credentials-displayed-demo-pair",
+      "email": "demo@example.com",
+      "password": "TaskDemo123!",
+      "label": "displayed demo pair"
+    },
+    {
+      "id": "credentials-incorrect-demo-pair",
+      "email": "guest@example.com",
+      "password": "WrongPassword123!",
+      "label": "distinct incorrect pair"
+    }
+  ],
+  "task_records": [
+    {
+      "id": "invoice",
+      "title": "Follow up on the print shop invoice",
+      "description": "Confirm the outstanding balance for the sample menu cards.",
+      "dueDate": "2026-04-13",
+      "priority": "High",
+      "status": "pending",
+      "revision": 1,
+      "order": 0
+    },
+    {
+      "id": "stock",
+      "title": "Reorder packing supplies",
+      "description": "Check the stockroom before ordering more mailers and tape.",
+      "dueDate": "2026-04-14",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 1
+    },
+    {
+      "id": "quote",
+      "title": "Review the new supplier quote",
+      "description": "Compare lead times and minimum quantities against the current supplier.",
+      "dueDate": "2026-04-15",
+      "priority": "High",
+      "status": "pending",
+      "revision": 1,
+      "order": 2
+    },
+    {
+      "id": "window",
+      "title": "Plan next week's window display",
+      "description": "Make a short list of products to feature.",
+      "dueDate": "2026-04-18",
+      "priority": "Low",
+      "status": "pending",
+      "revision": 1,
+      "order": 3
+    },
+    {
+      "id": "receipts",
+      "title": "File last week's receipts",
+      "description": "Group sample receipts by date for the bookkeeping folder.",
+      "dueDate": "2026-04-11",
+      "priority": "Low",
+      "status": "completed",
+      "revision": 1,
+      "order": 4
+    },
+    {
+      "id": "add-with-description",
+      "title": "Call the spring market vendor",
+      "description": "Confirm stall size and arrival instructions.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": -1
+    },
+    {
+      "id": "add-without-description",
+      "title": "Print weekend pickup labels",
+      "dueDate": "2026-04-15",
+      "priority": "Low",
+      "status": "pending",
+      "revision": 1,
+      "order": -2
+    },
+    {
+      "id": "edit-target-original",
+      "title": "Review the new supplier quote",
+      "description": "Compare lead times and minimum quantities against the current supplier.",
+      "dueDate": "2026-04-15",
+      "priority": "High",
+      "status": "pending",
+      "revision": 1,
+      "order": 10
+    },
+    {
+      "id": "edit-target-updated",
+      "title": "Review revised supplier quote",
+      "description": "Ask for updated lead times before approving the order.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 2,
+      "order": 10
+    },
+    {
+      "id": "delete-target",
+      "title": "Archive spring market notes",
+      "description": "Keep only the final checklist.",
+      "dueDate": "2026-04-14",
+      "priority": "Low",
+      "status": "pending",
+      "revision": 1,
+      "order": 11
+    },
+    {
+      "id": "complete-reopen-overdue",
+      "title": "Submit overdue booth payment",
+      "description": "Use the sample account payment link.",
+      "dueDate": "2026-04-14",
+      "priority": "High",
+      "status": "pending",
+      "revision": 1,
+      "order": 12
+    },
+    {
+      "id": "search-description-only-decoy",
+      "title": "Update vendor notes",
+      "description": "Mention QUOTE timing in the notes without using that word in the title.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 13
+    },
+    {
+      "id": "search-wrong-status-title-match",
+      "title": "Quote approved for display shelves",
+      "description": "Already approved and filed.",
+      "dueDate": "2026-04-12",
+      "priority": "Medium",
+      "status": "completed",
+      "revision": 1,
+      "order": 14
+    },
+    {
+      "id": "search-pending-title-match",
+      "title": "Request QUOTE for paper bags",
+      "description": "Ask for a small trial order.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 15
+    },
+    {
+      "id": "boundary-yesterday-pending",
+      "title": "Call yesterday's overdue vendor",
+      "description": "Confirm the missed order update.",
+      "dueDate": "2026-04-14",
+      "priority": "High",
+      "status": "pending",
+      "revision": 1,
+      "order": 20
+    },
+    {
+      "id": "boundary-today-pending",
+      "title": "Check today's delivery list",
+      "description": "Confirm packages before closing.",
+      "dueDate": "2026-04-15",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 21
+    },
+    {
+      "id": "boundary-tomorrow-pending",
+      "title": "Prepare tomorrow's vendor packet",
+      "description": "Print the sample order sheet.",
+      "dueDate": "2026-04-16",
+      "priority": "Low",
+      "status": "pending",
+      "revision": 1,
+      "order": 22
+    },
+    {
+      "id": "boundary-before-today-completed",
+      "title": "Close completed Tuesday checklist",
+      "description": "Filed before today's review.",
+      "dueDate": "2026-04-13",
+      "priority": "Low",
+      "status": "completed",
+      "revision": 1,
+      "order": 23
+    },
+    {
+      "id": "date-change-added-tomorrow",
+      "title": "Move sidewalk sign",
+      "description": "Place the sign near the sample table.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": -1
+    },
+    {
+      "id": "date-change-edited-yesterday",
+      "title": "Move sidewalk sign",
+      "description": "Place the sign near the sample table.",
+      "dueDate": "2026-04-14",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 2,
+      "order": -1
+    },
+    {
+      "id": "roll-forward-pending",
+      "title": "Confirm tomorrow's pickup board",
+      "description": "Review pickup slips with the opener.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 24
+    },
+    {
+      "id": "refresh-added",
+      "title": "Add counter display labels",
+      "description": "Use the spring promotion names.",
+      "dueDate": "2026-04-16",
+      "priority": "Low",
+      "status": "pending",
+      "revision": 1,
+      "order": -1
+    },
+    {
+      "id": "refresh-edited",
+      "title": "Confirm updated delivery note",
+      "description": "The saved edit should remain after refresh.",
+      "dueDate": "2026-04-15",
+      "priority": "High",
+      "status": "pending",
+      "revision": 2,
+      "order": 25
+    },
+    {
+      "id": "refresh-completed",
+      "title": "Complete register count",
+      "description": "Marked completed before refresh.",
+      "dueDate": "2026-04-14",
+      "priority": "Medium",
+      "status": "completed",
+      "revision": 2,
+      "order": 26
+    },
+    {
+      "id": "refresh-deleted",
+      "title": "Remove expired display tag",
+      "description": "Deleted before refresh.",
+      "dueDate": "2026-04-14",
+      "priority": "Low",
+      "status": "pending",
+      "revision": 1,
+      "order": 27
+    },
+    {
+      "id": "empty-last-task",
+      "title": "Final workspace cleanup item",
+      "description": "Deleting this leaves the workspace empty.",
+      "dueDate": "2026-04-15",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 30
+    },
+    {
+      "id": "two-tab-shared-task",
+      "title": "Share two-tab update",
+      "description": "Used for committed change propagation.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 40
+    },
+    {
+      "id": "stale-edit-original",
+      "title": "Confirm cafe display order",
+      "description": "Original details open in both tabs.",
+      "dueDate": "2026-04-15",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 1,
+      "order": 41
+    },
+    {
+      "id": "stale-edit-first-save",
+      "title": "Confirm cafe display order with owner",
+      "description": "Saved from the first tab.",
+      "dueDate": "2026-04-16",
+      "priority": "High",
+      "status": "pending",
+      "revision": 2,
+      "order": 41
+    },
+    {
+      "id": "stale-edit-reapplied-draft",
+      "title": "Confirm cafe display order with buyer",
+      "description": "Draft reapplied after the latest version reloads.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "status": "pending",
+      "revision": 3,
+      "order": 41
+    },
+    {
+      "id": "deleted-elsewhere-edit-target",
+      "title": "Edit target removed elsewhere",
+      "description": "Open in one tab and deleted in another.",
+      "dueDate": "2026-04-15",
+      "priority": "Low",
+      "status": "pending",
+      "revision": 1,
+      "order": 42
+    },
+    {
+      "id": "failed-save-target",
+      "title": "Keep saved data on failed save",
+      "description": "This text should remain unchanged after storage failure.",
+      "dueDate": "2026-04-15",
+      "priority": "High",
+      "status": "pending",
+      "revision": 1,
+      "order": 50
+    }
+  ],
+  "form_inputs": [
+    {
+      "id": "form-add-with-description",
+      "title": "Call the spring market vendor",
+      "description": "Confirm stall size and arrival instructions.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium"
+    },
+    {
+      "id": "form-add-without-description",
+      "title": "Print weekend pickup labels",
+      "description": "",
+      "dueDate": "2026-04-15",
+      "priority": "Low"
+    },
+    {
+      "id": "form-blank-title",
+      "title": "   ",
+      "description": "Should not save.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium",
+      "expectedField": "title"
+    },
+    {
+      "id": "form-missing-date",
+      "title": "Missing date example",
+      "description": "Should not save.",
+      "dueDate": "",
+      "priority": "Medium",
+      "expectedField": "dueDate"
+    },
+    {
+      "id": "form-invalid-date",
+      "title": "Invalid date example",
+      "description": "Should not save.",
+      "dueDate": "2026-02-30",
+      "priority": "Medium",
+      "expectedField": "dueDate"
+    },
+    {
+      "id": "form-missing-priority",
+      "title": "Missing priority example",
+      "description": "Should not save.",
+      "dueDate": "2026-04-16",
+      "priority": "",
+      "expectedField": "priority"
+    },
+    {
+      "id": "form-invalid-priority",
+      "title": "Invalid priority example",
+      "description": "Should not save.",
+      "dueDate": "2026-04-16",
+      "priority": "Urgent",
+      "expectedField": "priority"
+    },
+    {
+      "id": "form-valid-edit",
+      "title": "Review revised supplier quote",
+      "description": "Ask for updated lead times before approving the order.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium"
+    },
+    {
+      "id": "form-invalid-edit",
+      "title": "",
+      "description": "Should not replace the saved edit.",
+      "dueDate": "not-a-date",
+      "priority": "Urgent",
+      "expectedFields": [
+        "title",
+        "dueDate",
+        "priority"
+      ]
+    },
+    {
+      "id": "form-date-change-tomorrow",
+      "title": "Move sidewalk sign",
+      "description": "Place the sign near the sample table.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium"
+    },
+    {
+      "id": "form-date-change-yesterday",
+      "title": "Move sidewalk sign",
+      "description": "Place the sign near the sample table.",
+      "dueDate": "2026-04-14",
+      "priority": "Medium"
+    },
+    {
+      "id": "form-two-tab-add",
+      "title": "Share two-tab update",
+      "description": "Used for committed change propagation.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium"
+    },
+    {
+      "id": "form-stale-first-save",
+      "title": "Confirm cafe display order with owner",
+      "description": "Saved from the first tab.",
+      "dueDate": "2026-04-16",
+      "priority": "High"
+    },
+    {
+      "id": "form-stale-second-draft",
+      "title": "Confirm cafe display order with buyer",
+      "description": "Draft reapplied after the latest version reloads.",
+      "dueDate": "2026-04-16",
+      "priority": "Medium"
+    },
+    {
+      "id": "form-deleted-elsewhere-edit",
+      "title": "Attempt to recreate deleted target",
+      "description": "This draft must not recreate the task.",
+      "dueDate": "2026-04-16",
+      "priority": "High"
+    },
+    {
+      "id": "form-failed-save-change",
+      "title": "Attempted failed save title",
+      "description": "This attempted change must not persist.",
+      "dueDate": "2026-04-16",
+      "priority": "Low"
+    }
+  ],
+  "search_inputs": [
+    {
+      "id": "search-mixed-case-quote",
+      "query": "QuOtE",
+      "filter": "pending"
+    },
+    {
+      "id": "search-no-results",
+      "query": "no matching title",
+      "filter": "pending"
+    }
+  ],
+  "expected_counts": [
+    {
+      "id": "counts-seeded-fixed-date",
+      "Total": 5,
+      "Pending": 4,
+      "Completed": 1,
+      "Overdue": 2
+    },
+    {
+      "id": "counts-after-one-add",
+      "Total": 6,
+      "Pending": 5,
+      "Completed": 1,
+      "Overdue": 2
+    },
+    {
+      "id": "counts-after-two-adds",
+      "Total": 7,
+      "Pending": 6,
+      "Completed": 1,
+      "Overdue": 2
+    },
+    {
+      "id": "counts-edit-delete-start",
+      "Total": 2,
+      "Pending": 2,
+      "Completed": 0,
+      "Overdue": 1
+    },
+    {
+      "id": "counts-after-delete-target",
+      "Total": 1,
+      "Pending": 1,
+      "Completed": 0,
+      "Overdue": 0
+    },
+    {
+      "id": "counts-before-complete-overdue",
+      "Total": 1,
+      "Pending": 1,
+      "Completed": 0,
+      "Overdue": 1
+    },
+    {
+      "id": "counts-after-complete-overdue",
+      "Total": 1,
+      "Pending": 0,
+      "Completed": 1,
+      "Overdue": 0
+    },
+    {
+      "id": "counts-search-workspace",
+      "Total": 4,
+      "Pending": 3,
+      "Completed": 1,
+      "Overdue": 0
+    },
+    {
+      "id": "counts-boundary-start",
+      "Total": 4,
+      "Pending": 3,
+      "Completed": 1,
+      "Overdue": 1
+    },
+    {
+      "id": "counts-boundary-after-tomorrow-add",
+      "Total": 5,
+      "Pending": 4,
+      "Completed": 1,
+      "Overdue": 1
+    },
+    {
+      "id": "counts-boundary-after-yesterday-edit",
+      "Total": 5,
+      "Pending": 4,
+      "Completed": 1,
+      "Overdue": 2
+    },
+    {
+      "id": "counts-roll-forward-after-date-change",
+      "Total": 5,
+      "Pending": 4,
+      "Completed": 1,
+      "Overdue": 2
+    },
+    {
+      "id": "counts-empty",
+      "Total": 0,
+      "Pending": 0,
+      "Completed": 0,
+      "Overdue": 0
+    }
+  ],
+  "workspace_states": [
+    {
+      "id": "state-storage-uninitialized-signed-out",
+      "description": "No workspace or session records exist so fresh sign-in seeds the sample data.",
+      "meta": {
+        "workspace": null,
+        "session": null
+      },
+      "task_ids": []
+    },
+    {
+      "id": "state-seeded-signed-in",
+      "description": "Initialized sample workspace with the user signed in.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [
+        "invoice",
+        "stock",
+        "quote",
+        "window",
+        "receipts"
+      ],
+      "expected_count_id": "counts-seeded-fixed-date"
+    },
+    {
+      "id": "state-edit-delete-signed-in",
+      "description": "Workspace for edit validation and deletion behavior.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [
+        "edit-target-original",
+        "delete-target"
+      ],
+      "expected_count_id": "counts-edit-delete-start"
+    },
+    {
+      "id": "state-overdue-single-signed-in",
+      "description": "One overdue Pending task for complete and reopen checks.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [
+        "complete-reopen-overdue"
+      ],
+      "expected_count_id": "counts-before-complete-overdue"
+    },
+    {
+      "id": "state-search-signed-in",
+      "description": "Workspace with title match, description-only decoy, and wrong-status title match.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [
+        "search-description-only-decoy",
+        "search-wrong-status-title-match",
+        "search-pending-title-match",
+        "window"
+      ],
+      "expected_count_id": "counts-search-workspace"
+    },
+    {
+      "id": "state-boundary-signed-in",
+      "description": "Workspace for local date boundary and count arithmetic.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [
+        "boundary-yesterday-pending",
+        "boundary-today-pending",
+        "boundary-tomorrow-pending",
+        "boundary-before-today-completed"
+      ],
+      "expected_count_id": "counts-boundary-start"
+    },
+    {
+      "id": "state-refresh-changed-signed-in",
+      "description": "Workspace after add, edit, complete, and delete changes are committed.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -2
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [
+        "refresh-added",
+        "refresh-edited",
+        "refresh-completed"
+      ],
+      "deleted_task_ids": [
+        "refresh-deleted"
+      ]
+    },
+    {
+      "id": "state-saved-signed-out",
+      "description": "Initialized workspace with saved tasks while the user is signed out.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -2
+        },
+        "session": {
+          "key": "session",
+          "signedIn": false,
+          "generation": 2
+        }
+      },
+      "task_ids": [
+        "refresh-added",
+        "refresh-edited",
+        "refresh-completed"
+      ]
+    },
+    {
+      "id": "state-one-task-before-empty",
+      "description": "Initialized workspace with one remaining task.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [
+        "empty-last-task"
+      ]
+    },
+    {
+      "id": "state-initialized-empty-signed-in",
+      "description": "Initialized empty workspace that must not reseed.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 1
+        }
+      },
+      "task_ids": [],
+      "expected_count_id": "counts-empty"
+    },
+    {
+      "id": "state-initialized-empty-signed-out",
+      "description": "Initialized empty workspace after sign-out.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": false,
+          "generation": 2
+        }
+      },
+      "task_ids": [],
+      "expected_count_id": "counts-empty"
+    },
+    {
+      "id": "state-two-tab-signed-in",
+      "description": "Shared signed-in workspace for two-tab behavior.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 5
+        }
+      },
+      "task_ids": [
+        "two-tab-shared-task"
+      ]
+    },
+    {
+      "id": "state-stale-edit-signed-in",
+      "description": "Shared workspace where the same task is open in two tabs.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 5
+        }
+      },
+      "task_ids": [
+        "stale-edit-original"
+      ]
+    },
+    {
+      "id": "state-deleted-elsewhere-signed-in",
+      "description": "Shared workspace where an open edit becomes missing.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 5
+        }
+      },
+      "task_ids": [
+        "deleted-elsewhere-edit-target"
+      ]
+    },
+    {
+      "id": "state-failed-save-signed-in",
+      "description": "Saved workspace used to prove failed task saves do not alter data.",
+      "meta": {
+        "workspace": {
+          "key": "workspace",
+          "initialized": true,
+          "nextOrder": -1
+        },
+        "session": {
+          "key": "session",
+          "signedIn": true,
+          "generation": 3
+        }
+      },
+      "task_ids": [
+        "failed-save-target"
+      ]
+    }
+  ],
+  "storage_outcomes": [
+    {
+      "id": "storage-read-unavailable",
+      "operation": "read session and workspace",
+      "result": "failure",
+      "user_visible_message": "Task storage could not be read. Check browser storage access and retry."
+    },
+    {
+      "id": "storage-task-commit-fails",
+      "operation": "save task change",
+      "result": "failure",
+      "user_visible_message": "Task storage could not be read. Check browser storage access and retry."
+    },
+    {
+      "id": "storage-sign-out-commit-fails",
+      "operation": "sign out",
+      "result": "failure",
+      "user_visible_message": "Shared sign-out could not be confirmed."
+    },
+    {
+      "id": "storage-recovers",
+      "operation": "retry",
+      "result": "success"
+    }
+  ],
+  "scenario_map": [
+    {
+      "scenario": "Sign-in protects the dashboard and opens the seeded sample workspace",
+      "fac_ids": [
+        "FAC-001"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "credential_ids": [
+        "credentials-displayed-demo-pair",
+        "credentials-incorrect-demo-pair"
+      ],
+      "start_state_id": "state-storage-uninitialized-signed-out",
+      "seed_task_ids": [
+        "invoice",
+        "stock",
+        "quote",
+        "window",
+        "receipts"
+      ],
+      "expected_count_id": "counts-seeded-fixed-date"
+    },
+    {
+      "scenario": "Add valid Pending tasks with and without descriptions",
+      "fac_ids": [
+        "FAC-002"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-seeded-signed-in",
+      "form_input_ids": [
+        "form-add-with-description",
+        "form-add-without-description"
+      ],
+      "result_task_ids": [
+        "add-with-description",
+        "add-without-description"
+      ],
+      "expected_count_ids": [
+        "counts-after-one-add",
+        "counts-after-two-adds"
+      ]
+    },
+    {
+      "scenario": "Add task validation identifies required corrections without saving",
+      "fac_ids": [
+        "FAC-002"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-seeded-signed-in",
+      "form_input_ids": [
+        "form-blank-title",
+        "form-missing-date",
+        "form-invalid-date",
+        "form-missing-priority",
+        "form-invalid-priority"
+      ],
+      "expected_count_id": "counts-seeded-fixed-date"
+    },
+    {
+      "scenario": "Edit a task, reject invalid edits, and cancel deletion",
+      "fac_ids": [
+        "FAC-003"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-edit-delete-signed-in",
+      "task_ids": [
+        "edit-target-original",
+        "edit-target-updated"
+      ],
+      "form_input_ids": [
+        "form-valid-edit",
+        "form-invalid-edit"
+      ],
+      "expected_count_id": "counts-edit-delete-start"
+    },
+    {
+      "scenario": "Confirmed deletion removes a task from the list, search, and counts",
+      "fac_ids": [
+        "FAC-003"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-edit-delete-signed-in",
+      "task_ids": [
+        "delete-target"
+      ],
+      "expected_count_ids": [
+        "counts-edit-delete-start",
+        "counts-after-delete-target"
+      ]
+    },
+    {
+      "scenario": "Complete and reopen an overdue Pending task",
+      "fac_ids": [
+        "FAC-004"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-overdue-single-signed-in",
+      "task_ids": [
+        "complete-reopen-overdue"
+      ],
+      "expected_count_ids": [
+        "counts-before-complete-overdue",
+        "counts-after-complete-overdue"
+      ]
+    },
+    {
+      "scenario": "Status filters and title search stay scoped to the selected view",
+      "fac_ids": [
+        "FAC-005"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-search-signed-in",
+      "search_input_id": "search-mixed-case-quote",
+      "task_ids": [
+        "search-pending-title-match",
+        "search-description-only-decoy",
+        "search-wrong-status-title-match",
+        "window"
+      ],
+      "expected_count_id": "counts-search-workspace"
+    },
+    {
+      "scenario": "No-result search and clearing search preserve workspace counts",
+      "fac_ids": [
+        "FAC-005"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-search-signed-in",
+      "search_input_id": "search-no-results",
+      "expected_count_id": "counts-search-workspace"
+    },
+    {
+      "scenario": "Local date boundaries determine overdue counts",
+      "fac_ids": [
+        "FAC-006"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-boundary-signed-in",
+      "task_ids": [
+        "boundary-yesterday-pending",
+        "boundary-today-pending",
+        "boundary-tomorrow-pending",
+        "boundary-before-today-completed"
+      ],
+      "expected_count_id": "counts-boundary-start"
+    },
+    {
+      "scenario": "Counts update after task changes and after the date rolls forward",
+      "fac_ids": [
+        "FAC-006"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "after_due_clock_id": "clock-after-due-date-2026-04-17",
+      "start_state_id": "state-boundary-signed-in",
+      "task_ids": [
+        "date-change-added-tomorrow",
+        "date-change-edited-yesterday",
+        "roll-forward-pending"
+      ],
+      "form_input_ids": [
+        "form-date-change-tomorrow",
+        "form-date-change-yesterday"
+      ],
+      "expected_count_ids": [
+        "counts-boundary-start",
+        "counts-boundary-after-tomorrow-add",
+        "counts-boundary-after-yesterday-edit",
+        "counts-roll-forward-after-date-change"
+      ]
+    },
+    {
+      "scenario": "Refresh keeps saved workspace changes while signed in",
+      "fac_ids": [
+        "FAC-007"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-refresh-changed-signed-in",
+      "task_ids": [
+        "refresh-added",
+        "refresh-edited",
+        "refresh-completed",
+        "refresh-deleted"
+      ]
+    },
+    {
+      "scenario": "Signing out protects tasks and signing in restores the saved workspace",
+      "fac_ids": [
+        "FAC-007"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "credential_ids": [
+        "credentials-displayed-demo-pair"
+      ],
+      "start_state_id": "state-refresh-changed-signed-in",
+      "signed_out_state_id": "state-saved-signed-out",
+      "restored_task_ids": [
+        "refresh-added",
+        "refresh-edited",
+        "refresh-completed"
+      ]
+    },
+    {
+      "scenario": "Empty workspace stays empty across refresh and sign-in",
+      "fac_ids": [
+        "FAC-008"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "credential_ids": [
+        "credentials-displayed-demo-pair"
+      ],
+      "start_state_id": "state-one-task-before-empty",
+      "empty_state_ids": [
+        "state-initialized-empty-signed-in",
+        "state-initialized-empty-signed-out"
+      ],
+      "task_ids": [
+        "empty-last-task"
+      ],
+      "expected_count_id": "counts-empty"
+    },
+    {
+      "scenario": "Committed task changes and sign-out are shared across two tabs",
+      "fac_ids": [
+        "FAC-009"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-two-tab-signed-in",
+      "form_input_ids": [
+        "form-two-tab-add"
+      ],
+      "task_ids": [
+        "two-tab-shared-task"
+      ]
+    },
+    {
+      "scenario": "A stale edit reloads the latest task and keeps the draft available",
+      "fac_ids": [
+        "FAC-009"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-stale-edit-signed-in",
+      "task_ids": [
+        "stale-edit-original",
+        "stale-edit-first-save",
+        "stale-edit-reapplied-draft"
+      ],
+      "form_input_ids": [
+        "form-stale-first-save",
+        "form-stale-second-draft"
+      ]
+    },
+    {
+      "scenario": "An edit for a task deleted in another tab cannot recreate it",
+      "fac_ids": [
+        "FAC-009"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-deleted-elsewhere-signed-in",
+      "task_ids": [
+        "deleted-elsewhere-edit-target"
+      ],
+      "form_input_ids": [
+        "form-deleted-elsewhere-edit"
+      ]
+    },
+    {
+      "scenario": "A new sign-in generation discards earlier drafts",
+      "fac_ids": [
+        "FAC-009"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "credential_ids": [
+        "credentials-displayed-demo-pair"
+      ],
+      "start_state_id": "state-two-tab-signed-in",
+      "signed_out_state_id": "state-saved-signed-out"
+    },
+    {
+      "scenario": "Storage read failure hides tasks while the session cannot be verified",
+      "fac_ids": [
+        "FAC-010"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-seeded-signed-in",
+      "storage_outcome_ids": [
+        "storage-read-unavailable"
+      ]
+    },
+    {
+      "scenario": "Failed task save reports failure and keeps saved data unchanged",
+      "fac_ids": [
+        "FAC-010"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-failed-save-signed-in",
+      "task_ids": [
+        "failed-save-target"
+      ],
+      "form_input_ids": [
+        "form-failed-save-change"
+      ],
+      "storage_outcome_ids": [
+        "storage-task-commit-fails"
+      ]
+    },
+    {
+      "scenario": "Unconfirmed sign-out hides tasks until a retry completes shared sign-out",
+      "fac_ids": [
+        "FAC-010"
+      ],
+      "clock_id": "clock-fixed-2026-04-15",
+      "start_state_id": "state-two-tab-signed-in",
+      "storage_outcome_ids": [
+        "storage-sign-out-commit-fails",
+        "storage-recovers"
+      ]
+    }
+  ]
+}
