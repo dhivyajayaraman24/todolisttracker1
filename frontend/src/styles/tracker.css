@@ -203,6 +203,15 @@ button:disabled {
   clip: rect(0 0 0 0);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -389,6 +398,12 @@ code {
 .field textarea {
   min-height: 5.5rem;
   resize: vertical;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--red-ink);
 }
 
 .alert,
@@ -790,6 +805,100 @@ code {
 
 .state-panel h1 {
   font-size: clamp(1.8rem, 1.5rem + 1vw, 2.5rem);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  overflow-y: auto;
+  background: rgba(8, 20, 18, 0.58);
+  padding: 1rem;
+}
+
+.modal-dialog {
+  width: min(100%, 27.5rem);
+  border: 1px solid var(--outline);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 1.25rem 3rem rgba(5, 18, 15, 0.28);
+  color: var(--ink);
+}
+
+.modal-dialog__header,
+.task-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.modal-dialog__header {
+  padding: 1rem 1rem 0;
+}
+
+.modal-dialog__header p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+.modal-dialog > .alert,
+.modal-dialog__actions {
+  margin: 1rem;
+}
+
+.task-form {
+  padding: 1rem;
+}
+
+.task-form .modal-dialog__header {
+  padding: 0;
+}
+
+.task-form__row {
+  display: grid;
+  gap: 1rem;
+}
+
+.draft-recovery {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  border: 1px dashed var(--outline);
+  border-radius: 7px;
+  background: var(--surface-soft);
+  padding: 0.85rem;
+}
+
+.draft-recovery p,
+.draft-recovery dl {
+  margin: 0;
+}
+
+.draft-recovery dl {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.draft-recovery dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.draft-recovery dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.modal-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
 }
 
 @media (min-width: 40rem) {

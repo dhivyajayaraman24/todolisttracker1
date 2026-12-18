@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import {
   CheckCircleIcon,
@@ -8,7 +8,9 @@ import {
   SearchIcon,
   TimerIcon,
 } from './Icons.jsx';
+import DeleteDialog from './DeleteDialog.jsx';
 import TaskCard from './TaskCard.jsx';
+import TaskDialog from './TaskDialog.jsx';
 import {
   TASK_FILTERS,
   TASK_STATUS,
@@ -45,21 +47,25 @@ const summaryTiles = [
 export default function Dashboard({
   headingRef,
   onAddTask = noop,
-  onDeleteTask = noop,
   onEditTask = noop,
   workspace,
 }) {
   const searchId = useId();
   const statusGroupId = useId();
+  const addButtonRef = useRef(null);
   const searchRef = useRef(null);
   const tasksHeadingRef = useRef(null);
+  const [taskDialog, setTaskDialog] = useState(null);
+  const [deleteDialog, setDeleteDialog] = useState(null);
   const {
     actions,
     counts,
     error,
     filter,
+    locked,
     mutationPending,
     notice,
+    session,
     tasks,
     todayDateKey,
     visibleTasks,
@@ -67,6 +73,79 @@ export default function Dashboard({
   const displayTodayDateKey = todayDateKey ?? getLocalCalendarKey();
   const showingSummary = `Showing ${visibleTasks.length} of ${tasks.length} tasks`;
   const hasQuery = String(filter.titleQuery).trim() !== '';
+
+  useEffect(() => {
+    const taskDialogIsStale = taskDialog && taskDialog.generation !== session.generation;
+    const deleteDialogIsStale = deleteDialog && deleteDialog.generation !== session.generation;
+
+    if (locked || !session.signedIn || taskDialogIsStale || deleteDialogIsStale) {
+      setTaskDialog(null);
+      setDeleteDialog(null);
+    }
+  }, [deleteDialog, locked, session.generation, session.signedIn, taskDialog]);
+
+  const focusAddTask = () => {
+    globalThis.setTimeout(() => {
+      addButtonRef.current?.focus();
+    }, 0);
+  };
+
+  const focusTaskAction = (taskId, revision, actionName) => {
+    globalThis.setTimeout(() => {
+      const taskAction = Array.from(document.querySelectorAll(`[data-task-action="${actionName}"]`))
+        .find((action) => {
+          const row = action.closest('[data-task-row-id]');
+
+          return (
+            row?.dataset.taskRowId === taskId
+            && row.dataset.taskRowRevision === String(revision)
+          );
+        });
+
+      if (taskAction) {
+        taskAction.focus();
+        return;
+      }
+
+      tasksHeadingRef.current?.focus();
+    }, 0);
+  };
+
+  const focusAfterDeleteCommit = () => {
+    globalThis.setTimeout(() => {
+      if (tasks.length <= 1) {
+        addButtonRef.current?.focus();
+        return;
+      }
+
+      tasksHeadingRef.current?.focus();
+    }, 0);
+  };
+
+  const openAddTask = () => {
+    onAddTask();
+    setTaskDialog({
+      mode: 'add',
+      generation: session.generation,
+      task: null,
+    });
+  };
+
+  const openEditTask = (task) => {
+    onEditTask(task);
+    setTaskDialog({
+      mode: 'edit',
+      generation: session.generation,
+      task,
+    });
+  };
+
+  const openDeleteTask = (task) => {
+    setDeleteDialog({
+      generation: session.generation,
+      task,
+    });
+  };
 
   const focusAfterStatusCommit = (updatedTask) => {
     globalThis.setTimeout(() => {
@@ -112,7 +191,7 @@ export default function Dashboard({
         <div className="empty-state empty-state--panel">
           <h3>No tasks yet</h3>
           <p>Start the workspace with a first task.</p>
-          <button className="button button--primary" type="button" onClick={onAddTask}>
+          <button className="button button--primary" type="button" onClick={openAddTask}>
             <PlusIcon title="" />
             Add task
           </button>
@@ -151,7 +230,12 @@ export default function Dashboard({
             Review what needs attention, find a task by title, and start changes from the
             current verified browser workspace.
           </p>
-          <button className="button button--hero" type="button" onClick={onAddTask}>
+          <button
+            ref={addButtonRef}
+            className="button button--hero"
+            type="button"
+            onClick={openAddTask}
+          >
             <PlusIcon title="" />
             Add task
           </button>
@@ -189,7 +273,7 @@ export default function Dashboard({
               Completed and today&apos;s tasks are not overdue.
             </p>
           </div>
-          <button className="button button--primary" type="button" onClick={onAddTask}>
+          <button className="button button--primary" type="button" onClick={openAddTask}>
             <PlusIcon title="" />
             Add task
           </button>
@@ -252,8 +336,8 @@ export default function Dashboard({
             <TaskCard
               key={task.id}
               mutationPending={mutationPending}
-              onDeleteTask={onDeleteTask}
-              onEditTask={onEditTask}
+              onDeleteTask={openDeleteTask}
+              onEditTask={openEditTask}
               onToggleStatus={handleToggleStatus}
               task={task}
               todayDateKey={displayTodayDateKey}
@@ -265,6 +349,70 @@ export default function Dashboard({
       <p className="storage-note">
         Changes stay in this browser while stored data is available.
       </p>
+
+      {taskDialog ? (
+        <TaskDialog
+          key={`${taskDialog.mode}-${taskDialog.task?.id ?? 'new'}-${taskDialog.generation}`}
+          latestTask={taskDialog.task
+            ? tasks.find((task) => task.id === taskDialog.task.id) ?? null
+            : null}
+          mode={taskDialog.mode}
+          sessionGeneration={taskDialog.generation}
+          task={taskDialog.task}
+          onCancel={() => {
+            const cancelledTask = taskDialog.task;
+            const cancelledMode = taskDialog.mode;
+            setTaskDialog(null);
+
+            if (cancelledMode === 'edit' && cancelledTask) {
+              focusTaskAction(cancelledTask.id, cancelledTask.revision, 'edit');
+              return;
+            }
+
+            focusAddTask();
+          }}
+          onCreateTask={actions.createTask}
+          onEditTask={actions.editTask}
+          onSuccess={(result) => {
+            const editedTask = taskDialog.task;
+            const mode = taskDialog.mode;
+            setTaskDialog(null);
+
+            if (mode === 'add') {
+              actions.setFilter({ status: TASK_FILTERS.all, titleQuery: '' });
+              focusAddTask();
+              return;
+            }
+
+            if (result.task) {
+              focusTaskAction(result.task.id, result.task.revision, 'edit');
+              return;
+            }
+
+            if (editedTask) {
+              focusTaskAction(editedTask.id, editedTask.revision, 'edit');
+            }
+          }}
+        />
+      ) : null}
+
+      {deleteDialog ? (
+        <DeleteDialog
+          key={`${deleteDialog.task.id}-${deleteDialog.task.revision}-${deleteDialog.generation}`}
+          sessionGeneration={deleteDialog.generation}
+          task={deleteDialog.task}
+          onCancel={() => {
+            const cancelledTask = deleteDialog.task;
+            setDeleteDialog(null);
+            focusTaskAction(cancelledTask.id, cancelledTask.revision, 'delete');
+          }}
+          onConfirm={actions.deleteTask}
+          onSuccess={() => {
+            setDeleteDialog(null);
+            focusAfterDeleteCommit();
+          }}
+        />
+      ) : null}
     </section>
   );
 }

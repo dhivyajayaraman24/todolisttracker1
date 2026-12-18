@@ -79,7 +79,7 @@ export const reduceWorkspace = (state, action) => {
   if (action.type === 'checking') {
     return {
       ...state,
-      phase: 'checking',
+      phase: action.clearTasks ? 'checking' : state.phase,
       error: '',
       tasks: action.clearTasks ? [] : state.tasks,
     };
@@ -393,7 +393,7 @@ export function useWorkspace({
 
     const result = await workspaceDb.mutate({
       ...command,
-      expectedGeneration: currentState.session.generation,
+      expectedGeneration: command.expectedGeneration ?? currentState.session.generation,
     });
 
     if (!result.ok) {
@@ -414,7 +414,7 @@ export function useWorkspace({
     return result;
   };
 
-  const createTask = async (fields) => {
+  const createTask = async (fields, expectedGeneration = undefined) => {
     const validation = validateTaskFields(fields);
 
     if (!validation.ok) {
@@ -423,6 +423,7 @@ export function useWorkspace({
 
     return mutate({
       type: 'create',
+      expectedGeneration,
       fields: validation.fields,
     }, 'Task saved.');
   };
@@ -437,6 +438,7 @@ export function useWorkspace({
     return mutate({
       type: 'edit',
       id: task.id,
+      expectedGeneration: task.generation,
       expectedRevision: task.revision,
       fields: validation.fields,
     }, 'Task updated.');
@@ -451,6 +453,7 @@ export function useWorkspace({
   const deleteTask = (task) => mutate({
     type: 'delete',
     id: task.id,
+    expectedGeneration: task.generation,
     expectedRevision: task.revision,
   }, 'Task deleted.');
 

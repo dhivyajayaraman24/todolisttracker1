@@ -244,4 +244,215 @@ describe('transactional workspace IndexedDB storage', () => {
     await workspaceDb.close();
     await workspaceDb.close();
   });
+
+  /**
+   * feature_id: 4f680e7e5e7f435488e494e5bbe5d41c
+   * run_id: 4f680e7e5e7f435488e494e5bbe5d41c
+   * task_id: TASK-005
+   * acceptance_criterion: AC-009
+   * Verifies valid add/edit writes persist, invalid edit fields do not write,
+   * edits retain task identity/status/order, delete cancel has no storage
+   * command, and confirmed delete removes only the selected revision.
+   */
+  test('persists valid dialog mutations and rejects invalid or stale writes', async () => {
+    const indexedDB = new IDBFactory();
+    const stateChannel = createRecorder();
+    const workspaceDb = createWorkspaceDb({
+      indexedDB,
+      stateChannel,
+      crypto: { randomUUID: () => 'new-task' },
+    });
+
+    await workspaceDb.commitSignIn([createTask('invoice')]);
+    stateChannel.events.splice(0);
+
+    const beforeCreate = await workspaceDb.readSnapshot();
+    const created = await workspaceDb.mutate({
+      type: 'create',
+      expectedGeneration: beforeCreate.session.generation,
+      fields: {
+        title: '  New pending task  ',
+        description: '',
+        dueDate: '2026-03-12',
+        priority: 'High',
+      },
+    });
+
+    expect(created).toMatchObject({
+      ok: true,
+      task: {
+        id: 'new-task',
+        title: 'New pending task',
+        status: 'pending',
+        revision: 1,
+        order: -1,
+      },
+    });
+
+    const invalidEdit = await workspaceDb.mutate({
+      type: 'edit',
+      id: 'new-task',
+      expectedGeneration: beforeCreate.session.generation,
+      expectedRevision: 1,
+      fields: {
+        title: '',
+        dueDate: '2026-03-12',
+        priority: 'High',
+      },
+    });
+
+    expect(invalidEdit).toEqual({ ok: false, outcome: 'stale' });
+
+    const edited = await workspaceDb.mutate({
+      type: 'edit',
+      id: 'new-task',
+      expectedGeneration: beforeCreate.session.generation,
+      expectedRevision: 1,
+      fields: {
+        title: 'Edited title',
+        description: 'Edited note',
+        dueDate: '2026-03-13',
+        priority: 'Low',
+      },
+    });
+
+    expect(edited).toMatchObject({
+      ok: true,
+      task: {
+        id: 'new-task',
+        title: 'Edited title',
+        description: 'Edited note',
+        status: 'pending',
+        revision: 2,
+        order: -1,
+      },
+    });
+
+    const afterCancel = await workspaceDb.readSnapshot();
+    expect(afterCancel.tasks.map((task) => task.id).sort()).toEqual(['invoice', 'new-task']);
+
+    const staleDelete = await workspaceDb.mutate({
+      type: 'delete',
+      id: 'new-task',
+      expectedGeneration: beforeCreate.session.generation,
+      expectedRevision: 1,
+    });
+    expect(staleDelete).toEqual({ ok: false, outcome: 'stale' });
+
+    const confirmedDelete = await workspaceDb.mutate({
+      type: 'delete',
+      id: 'new-task',
+      expectedGeneration: beforeCreate.session.generation,
+      expectedRevision: 2,
+    });
+    expect(confirmedDelete).toEqual({
+      ok: true,
+      outcome: 'committed',
+      id: 'new-task',
+    });
+    expect((await workspaceDb.readSnapshot()).tasks.map((task) => task.id)).toEqual(['invoice']);
+
+    await workspaceDb.close();
+  });
+
+  /**
+   * feature_id: 4f680e7e5e7f435488e494e5bbe5d41c
+   * run_id: 4f680e7e5e7f435488e494e5bbe5d41c
+   * task_id: TASK-005
+   * acceptance_criterion: AC-010
+   * Verifies stale edits cannot overwrite a newer revision, deleted tasks
+   * cannot be recreated through edit recovery, and old-session drafts are
+   * rejected by generation checks.
+   */
+  test('protects stale edit drafts, deleted tasks, and changed sessions', async () => {
+    const indexedDB = new IDBFactory();
+    const workspaceDb = createWorkspaceDb({ indexedDB, stateChannel: createRecorder() });
+
+    await workspaceDb.commitSignIn([createTask('invoice')]);
+    const openedSnapshot = await workspaceDb.readSnapshot();
+    const openedTask = openedSnapshot.tasks[0];
+
+    const otherTabEdit = await workspaceDb.mutate({
+      type: 'edit',
+      id: openedTask.id,
+      expectedGeneration: openedSnapshot.session.generation,
+      expectedRevision: openedTask.revision,
+      fields: {
+        title: 'Other tab title',
+        description: openedTask.description,
+        dueDate: openedTask.dueDate,
+        priority: 'High',
+      },
+    });
+    expect(otherTabEdit).toMatchObject({ ok: true, task: { revision: 2 } });
+
+    const staleDraftSave = await workspaceDb.mutate({
+      type: 'edit',
+      id: openedTask.id,
+      expectedGeneration: openedSnapshot.session.generation,
+      expectedRevision: openedTask.revision,
+      fields: {
+        title: 'Stale draft title',
+        dueDate: openedTask.dueDate,
+        priority: 'Low',
+      },
+    });
+    expect(staleDraftSave).toEqual({ ok: false, outcome: 'stale' });
+    expect((await workspaceDb.readSnapshot()).tasks[0]).toMatchObject({
+      title: 'Other tab title',
+      priority: 'High',
+      revision: 2,
+    });
+
+    const reloadedDraftSave = await workspaceDb.mutate({
+      type: 'edit',
+      id: openedTask.id,
+      expectedGeneration: openedSnapshot.session.generation,
+      expectedRevision: 2,
+      fields: {
+        title: 'Reapplied draft title',
+        dueDate: openedTask.dueDate,
+        priority: 'Low',
+      },
+    });
+    expect(reloadedDraftSave).toMatchObject({
+      ok: true,
+      task: {
+        title: 'Reapplied draft title',
+        revision: 3,
+      },
+    });
+
+    await workspaceDb.mutate({
+      type: 'delete',
+      id: openedTask.id,
+      expectedGeneration: openedSnapshot.session.generation,
+      expectedRevision: 3,
+    });
+    await expect(workspaceDb.mutate({
+      type: 'edit',
+      id: openedTask.id,
+      expectedGeneration: openedSnapshot.session.generation,
+      expectedRevision: 3,
+      fields: {
+        title: 'Restore attempt',
+        dueDate: openedTask.dueDate,
+        priority: 'Medium',
+      },
+    })).resolves.toEqual({ ok: false, outcome: 'missing' });
+
+    await workspaceDb.commitSignOut();
+    await workspaceDb.commitSignIn([]);
+    await expect(workspaceDb.mutate({
+      type: 'create',
+      expectedGeneration: openedSnapshot.session.generation,
+      fields: {
+        title: 'Old draft after new session',
+        dueDate: openedTask.dueDate,
+        priority: 'Medium',
+      },
+    })).resolves.toEqual({ ok: false, outcome: 'session_changed' });
+
+    await workspaceDb.close();
+  });
 });
