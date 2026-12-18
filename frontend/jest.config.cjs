@@ -1,7 +1,7 @@
 module.exports = {
   collectCoverageFrom: [
-    'src/**/*.{js,jsx}',
-    '!src/main.jsx',
+    'src/browser/*.js',
+    'src/domain/*.js',
   ],
   coveragePathIgnorePatterns: ['/node_modules/'],
   moduleNameMapper: {
