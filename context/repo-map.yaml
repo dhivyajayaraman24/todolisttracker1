@@ -1,0 +1,80 @@
+schema_version: repo-map.v1
+commit: a953dfa                      # repo commit this map describes; a mismatch flags a stale map
+
+protected:                           # paths the coding agent must not edit
+  - .codex/
+  - docs/prd.md
+  - docs/ard.md
+
+layers:
+  frontend:
+    frontend/src/main.jsx: "React bootstrap; renders App inside StrictMode at the root element."
+    frontend/src/App.jsx: "Top-level React shell; calls useWorkspace(), switches between checking, login, dashboard, storage-error, and locked states, and wires Header actions."
+    frontend/src/application/useWorkspace.js: "Workspace controller hook; validates login fields, manages reducer state, guarded hash routes, sign-in/out, task mutations, storage errors, and derived dashboard selectors."
+    frontend/src/browser/hashRoutes.js: "Hash-route helpers; defines #/login and #/dashboard, normalizes route hashes, pushes/replaces routes, and subscribes to hashchange."
+    frontend/src/browser/stateChannel.js: "BroadcastChannel and lifecycle invalidation adapter; validates workspace/session/both events, publishes notices, subscribes listeners, and cleans up channel resources."
+    frontend/src/browser/workspaceDb.js: "IndexedDB persistence adapter; opens todo-demo stores, reads snapshots, commits sign-in/sign-out, performs transactional create/edit/status/delete mutations with generation and revision checks, and publishes invalidations."
+    frontend/src/config/demo.js: "Public demo credential configuration; exports DEMO_CREDENTIALS, normalizeDemoEmail(), and isDemoCredentialMatch()."
+    frontend/src/domain/tasks.js: "Task domain rules; defines statuses, filters, priorities, seed tasks, local calendar parsing/arithmetic, validation, overdue checks, counts, and visible-list filtering."
+    frontend/src/views/Dashboard.jsx: "Dashboard view; renders date hero, summary counts, status filters, title search, task list, empty/no-results states, task dialog, and delete dialog wiring."
+    frontend/src/views/DeleteDialog.jsx: "Delete confirmation modal; traps focus, confirms selected task deletion, handles stale/missing/storage/session failures, and reports cancel/delete actions."
+    frontend/src/views/Header.jsx: "Application header; renders skip link, brand, dashboard nav state, theme toggle, and Sign Out action."
+    frontend/src/views/Icons.jsx: "Inline React SVG icon components used by the shell, dashboard, task cards, and controls."
+    frontend/src/views/Login.jsx: "Login view; displays sample credentials, validates form feedback, submits demo credentials, and labels the workspace as sample-only."
+    frontend/src/views/TaskCard.jsx: "Task list item; formats due dates, marks overdue/due-today/completed/pending status, displays details, and exposes status/edit/delete actions."
+    frontend/src/views/TaskDialog.jsx: "Add/edit task modal; manages form fields, validation errors, focus trapping, stale draft recovery, reload-latest flow, and create/edit submission."
+    frontend/src/styles/tracker.css: "Application stylesheet; defines light/dark theme tokens, responsive shell, login, dashboard, task card, control, badge, empty state, and modal styles."
+
+  tests:
+    e2e/features/feat-000-foundation.feature: "Gherkin scenarios for FEAT-000 preview and nested static path foundation checks."
+    e2e/features/feat-001-daily-task-tracking-demo.feature: "Gherkin scenarios for FEAT-001 sign-in, task CRUD, status/search/counts, persistence, cross-tab, and storage-failure behavior."
+    e2e/fixtures/feat-000-foundation.seed.json: "Foundation e2e seed data; maps FAC-001/FAC-002 to preview and nested static routes and the expected app identity."
+    e2e/fixtures/feat-001-daily-task-tracking-demo.seed.json: "Daily task demo e2e seed data; defines credentials, clock cases, task records, form/search inputs, counts, workspace states, storage outcomes, and scenario mappings."
+    e2e/support/feat001.ts: "Playwright FEAT-001 helpers; loads seeds, freezes dates, injects storage failures, seeds IndexedDB, signs in, fills forms, changes filters/search, and asserts tasks/counts/session states."
+    e2e/support/foundation.ts: "Playwright foundation helpers; loads route seed data, resolves FAC routes, returns app identity, and builds static URLs."
+    e2e/support/static-server.mjs: "Minimal static HTTP server for e2e; serves Vite build files below a configurable base path with content types and index fallback for directories."
+    e2e/tests/feat-000/fac-001.spec.ts: "Playwright FAC-001 foundation spec; verifies preview root shows and identifies To-Do List Tracker."
+    e2e/tests/feat-000/fac-002.spec.ts: "Playwright FAC-002 foundation specs; verify nested static base and dashboard hash links load and identify the app."
+    e2e/tests/feat-001/fac-001.spec.ts: "Playwright FAC-001 spec; verifies guarded dashboard link, visible credentials, invalid credentials, sign-in, and seeded task categories."
+    e2e/tests/feat-001/fac-002.spec.ts: "Playwright FAC-002 specs; verify adding tasks with/without descriptions and add-form validation without saving invalid tasks."
+    e2e/tests/feat-001/fac-003.spec.ts: "Playwright FAC-003 specs; verify edit form values, valid and invalid edits, delete cancellation, confirmed deletion, search removal, and count updates."
+    e2e/tests/feat-001/fac-004.spec.ts: "Playwright FAC-004 spec; verifies completing and reopening an overdue task moves filters and updates Pending, Completed, Overdue, and Total counts."
+    e2e/tests/feat-001/fac-005.spec.ts: "Playwright FAC-005 specs; verify status filters, case-insensitive title search scoped to status, no-results feedback, clear search, and unchanged workspace counts."
+    e2e/tests/feat-001/fac-006.spec.ts: "Playwright FAC-006 specs; verify local date overdue boundaries, count invariants, count changes after task edits/deletes, and date-roll-forward overdue recalculation."
+    e2e/tests/feat-001/fac-007.spec.ts: "Playwright FAC-007 specs; verify refresh persistence, sign-out hiding, Back/direct/restore protections, and re-sign-in without reseeding."
+    e2e/tests/feat-001/fac-008.spec.ts: "Playwright FAC-008 spec; verifies deleting the last task leaves an empty workspace that remains empty across refresh and re-sign-in."
+    e2e/tests/feat-001/fac-009.spec.ts: "Playwright FAC-009 specs; verify cross-tab task propagation and sign-out, stale edit recovery, deleted-task edit rejection, and generation-based draft discard."
+    e2e/tests/feat-001/fac-010.spec.ts: "Playwright FAC-010 specs; verify storage read failure hiding, failed save reporting with unchanged data, and locked failed sign-out retry."
+    frontend/src/browser/stateChannel.test.js: "Jest tests for TASK-006 state invalidation channel contracts, payload validation, duplicate notices, lifecycle rereads, publish filtering, and cleanup."
+    frontend/src/browser/workspaceDb.test.js: "Jest tests for TASK-006 IndexedDB contracts, concurrent initialization, committed snapshots, stale/aborted commands, racing mutations, and sign-out retry after storage failure."
+    frontend/src/domain/tasks.test.js: "Jest tests for TASK-006 task domain rules, validation, seed date offsets, title/status filtering, counts, overdue boundaries, and non-mutating day rollover."
+    frontend/tests/dashboard.test.cjs: "CommonJS Jest dashboard tests; render saved task details, controls, counts, empty/no-results states, and status mutation effects through storage and selectors."
+    frontend/tests/dialogs.test.cjs: "CommonJS Jest dialog tests; render accessible add/edit task dialogs and delete confirmation surfaces with fields and selected task names."
+    frontend/tests/scaffold.test.cjs: "CommonJS Jest scaffold tests; verify preview manifest, React entry wiring, Vite build script, relative asset base, and static HTML root."
+    frontend/tests/shellViews.test.cjs: "CommonJS Jest shell-view tests; mock useWorkspace() to verify checking, storage error, login, dashboard, locked sign-out, and login feedback rendering."
+    frontend/tests/stateChannel.test.cjs: "CommonJS Jest state channel tests; verify malformed message filtering, valid invalidations, lifecycle recovery events, publish behavior, and disposal."
+    frontend/tests/styleMock.cjs: "Jest CSS module stub; exports an empty object for stylesheet imports in CommonJS tests."
+    frontend/tests/tasks.test.cjs: "CommonJS Jest task-domain tests; verify seed tasks, overdue date distinctions, validation, visible filtering, and demo credential matching."
+    frontend/tests/workspaceController.test.cjs: "CommonJS Jest controller tests; verify reducer transitions, route helpers, login validation, action behavior, session guarding, and storage failure reporting."
+    frontend/tests/workspaceDb.test.cjs: "CommonJS Jest IndexedDB tests; verify seeding once, initialized empty workspaces, stale/missing/aborted mutations, edit/delete commits, dialog mutations, stale drafts, and generation checks."
+    frontend/tests/workspaceSession.test.cjs: "CommonJS Jest session shell tests; verify visible credentials, canonical guarded routes, committed session restore, sign-out generation, and locked failed sign-out state."
+
+  config:
+    .gitignore: "Repository ignore rules for dependencies, build output, validation reports, caches, local databases, virtual environments, environment files, logs, and editor artifacts."
+    buildiq.preview.json: "BuildIQ preview manifest; declares one React preview process rooted at frontend."
+    e2e/.gitignore: "E2E ignore rules for Playwright reports, temporary files, local node_modules, and local databases."
+    e2e/package.json: "Playwright e2e package manifest; defines the test script and pinned @playwright/test dependency."
+    e2e/playwright.config.ts: "Playwright configuration; runs Chromium tests with trace/screenshot/video and starts frontend dev and nested static build servers."
+    frontend/babel.config.cjs: "Babel configuration for Jest; targets current Node and enables automatic React JSX runtime."
+    frontend/eslint.config.js: "ESLint flat config; applies recommended JavaScript rules, JSX parsing, browser globals, CommonJS test globals, and ignores build/coverage/dependency output."
+    frontend/index.html: "Vite HTML entry; sets metadata, title, root div, and module script for src/main.jsx."
+    frontend/jest.config.cjs: "Jest configuration; collects coverage from browser/domain modules, maps CSS imports to a mock, uses node environment, and forces process exit."
+    frontend/package.json: "Frontend npm manifest; defines Vite dev/build/preview scripts, Jest coverage script, React/Vite dependencies, and lint/test development dependencies."
+    frontend/vite.config.js: "Vite configuration; uses React plugin and relative base './' for nested static deployment."
+
+  docs:
+    context/repo-map.yaml: "Repository map; records schema version, source commit, protected paths, and one-line descriptions for tracked non-lock files by layer."
+    README.md: "Repository README; names the todolisttracker3 project."
+    docs/ard.md: "Architecture Requirements Document; specifies the browser-only React demo, IndexedDB/BroadcastChannel design, security, data, operations, testing, and constraints."
+    docs/prd.md: "Product Requirements Document; defines the To-Do List Tracker demo goals, requirements, acceptance criteria, journeys, risks, and success measures."
+    frontend/docs/demo-verification.md: "Manual verification guide; records browser/static walkthrough, cross-tab restore, 100-task performance, sign-out, and local diagnostics procedures."
