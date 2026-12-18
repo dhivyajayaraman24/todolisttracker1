@@ -1,0 +1,105 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+frontend/dist/
+frontend/.vite/
+
+# Validation and reports
+coverage/
+frontend/coverage/
+eslint-report.json
+frontend/eslint-report.json
+jest.json
+frontend/jest.json
+jest-coverage.json
+frontend/jest-coverage.json
+semgrep-report.json
+frontend/semgrep-report.json
+issues.json
+
+# Python and backend caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Local runtime data and environment
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.dev.example
+
+# Validation artifacts owned by the BuildIQ harness
+issues.json
+*-current.json
+eslint-report.json
+ruff-report.json
+jest.json
+pytest.json
+jest-coverage.json
+pytest-coverage.json
+semgrep-report.json
+bandit-report.json
+code-review-report.json
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.npm/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python caches, virtual environments and local runtime files
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.coverage
+.coverage.*
+htmlcov/
+*.db
+*.sqlite
+*.sqlite3
+
+# Backend process/runtime artifacts
+*.pid
+*.log
