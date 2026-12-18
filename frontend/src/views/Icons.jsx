@@ -36,6 +36,42 @@ export function ClockIcon({ className = '', title = 'Clock' }) {
   );
 }
 
+export function CalendarIcon({ className = '', title = 'Calendar' }) {
+  return (
+    <svg
+      aria-hidden={title === ''}
+      className={className}
+      fill="none"
+      focusable="false"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {title !== '' ? <title>{title}</title> : null}
+      <rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" strokeWidth="2" />
+      <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function CheckCircleIcon({ className = '', title = 'Completed' }) {
+  return (
+    <svg
+      aria-hidden={title === ''}
+      className={className}
+      fill="none"
+      focusable="false"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {title !== '' ? <title>{title}</title> : null}
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+      <path d="M8 12.5l2.4 2.4L16 9" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
 export function MoonIcon({ className = '', title = 'Use dark theme' }) {
   return (
     <svg
@@ -95,6 +131,96 @@ export function PlusIcon({ className = '', title = 'Add task' }) {
     >
       {title !== '' ? <title>{title}</title> : null}
       <path d="M12 5v14M5 12h14" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function PencilIcon({ className = '', title = 'Edit' }) {
+  return (
+    <svg
+      aria-hidden={title === ''}
+      className={className}
+      fill="none"
+      focusable="false"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {title !== '' ? <title>{title}</title> : null}
+      <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="2" />
+      <path d="M14 8l2 2" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function RefreshIcon({ className = '', title = 'Reopen' }) {
+  return (
+    <svg
+      aria-hidden={title === ''}
+      className={className}
+      fill="none"
+      focusable="false"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {title !== '' ? <title>{title}</title> : null}
+      <path d="M20 11a7 7 0 0 0-12.1-4.8L5 9M4 13a7 7 0 0 0 12.1 4.8L19 15" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+      <path d="M5 4v5h5M19 20v-5h-5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function SearchIcon({ className = '', title = 'Search' }) {
+  return (
+    <svg
+      aria-hidden={title === ''}
+      className={className}
+      fill="none"
+      focusable="false"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {title !== '' ? <title>{title}</title> : null}
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+      <path d="M16.5 16.5 21 21" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function TimerIcon({ className = '', title = 'Overdue' }) {
+  return (
+    <svg
+      aria-hidden={title === ''}
+      className={className}
+      fill="none"
+      focusable="false"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {title !== '' ? <title>{title}</title> : null}
+      <circle cx="12" cy="13" r="7" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 13V9M12 13l3 2M9 3h6" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function TrashIcon({ className = '', title = 'Delete' }) {
+  return (
+    <svg
+      aria-hidden={title === ''}
+      className={className}
+      fill="none"
+      focusable="false"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {title !== '' ? <title>{title}</title> : null}
+      <path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+      <path d="M10 11v5M14 11v5" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
     </svg>
   );
 }

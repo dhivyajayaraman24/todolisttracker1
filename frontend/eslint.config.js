@@ -28,6 +28,7 @@ export default [
         beforeEach: 'readonly',
         describe: 'readonly',
         expect: 'readonly',
+        jest: 'readonly',
         module: 'readonly',
         require: 'readonly',
         test: 'readonly',
