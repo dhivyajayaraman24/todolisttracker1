@@ -141,12 +141,12 @@ describe('guarded shell view rendering', () => {
 
     const markup = renderToStaticMarkup(React.createElement(App));
 
-    expect(markup).toContain('Dashboard');
+    expect(markup).toContain('Task dashboard');
     expect(markup).toContain('Sign Out');
     expect(markup).toContain('Task saved.');
     expect(markup).toContain('Follow up on invoice');
-    expect(markup).toContain('Complete');
-    expect(markup).toContain('Save task');
+    expect(markup).toContain('Mark complete');
+    expect(markup).toContain('Add task');
     expect(markup).not.toContain('Checking workspace access');
   });
 

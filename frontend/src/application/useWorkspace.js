@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 
 import { isDemoCredentialMatch, normalizeDemoEmail } from '../config/demo.js';
 import {
@@ -237,6 +237,7 @@ export function useWorkspace({
     phase: hasBrowserWindow ? initialWorkspaceState.phase : 'login',
     route: getHashRoute(browserWindow),
   });
+  const [todayDateKey, setTodayDateKey] = useState(() => today());
   const readTokenRef = useRef(0);
   const stateRef = useRef(state);
 
@@ -246,6 +247,8 @@ export function useWorkspace({
     if (stateRef.current.locked && !ignoreLock) {
       return;
     }
+
+    setTodayDateKey(today());
 
     const token = readTokenRef.current + 1;
     readTokenRef.current = token;
@@ -302,6 +305,37 @@ export function useWorkspace({
       browserWindow?.removeEventListener?.('pagehide', handlePageHide);
     };
   }, [browserWindow, stateChannel, workspaceDb]);
+
+  useEffect(() => {
+    const updateToday = () => {
+      setTodayDateKey((currentDateKey) => {
+        const nextDateKey = today();
+
+        return nextDateKey === currentDateKey ? currentDateKey : nextDateKey;
+      });
+    };
+    const handleVisibilityChange = () => {
+      if (browserWindow?.document?.visibilityState !== 'hidden') {
+        updateToday();
+      }
+    };
+
+    const intervalId = browserWindow?.setInterval
+      ? browserWindow.setInterval(updateToday, 30000)
+      : null;
+
+    browserWindow?.addEventListener?.('focus', updateToday);
+    browserWindow?.document?.addEventListener?.('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      if (intervalId !== null) {
+        browserWindow.clearInterval(intervalId);
+      }
+
+      browserWindow?.removeEventListener?.('focus', updateToday);
+      browserWindow?.document?.removeEventListener?.('visibilitychange', handleVisibilityChange);
+    };
+  }, [browserWindow, today]);
 
   const signIn = async (fields) => {
     const validation = validateLoginFields(fields);
@@ -420,11 +454,12 @@ export function useWorkspace({
     expectedRevision: task.revision,
   }, 'Task deleted.');
 
-  const selectors = createWorkspaceSelectors(state);
+  const selectors = createWorkspaceSelectors(state, todayDateKey);
 
   return {
     ...state,
     ...selectors,
+    todayDateKey,
     route: state.route,
     actions: {
       refresh: () => readLatest({ clearTasks: true, ignoreLock: stateRef.current.locked }),
