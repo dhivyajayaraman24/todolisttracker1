@@ -124,6 +124,7 @@ export default function TaskCard({
         </button>
         <button
           className="icon-button icon-button--framed"
+          data-task-action="edit"
           disabled={mutationPending}
           type="button"
           onClick={() => onEditTask(task)}
@@ -134,6 +135,7 @@ export default function TaskCard({
         </button>
         <button
           className="icon-button icon-button--danger"
+          data-task-action="delete"
           disabled={mutationPending}
           type="button"
           onClick={() => onDeleteTask(task)}

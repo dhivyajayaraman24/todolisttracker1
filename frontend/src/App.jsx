@@ -65,7 +65,6 @@ export default function App() {
         <Dashboard
           headingRef={headingRef}
           onAddTask={ignoreTaskDialogRequest}
-          onDeleteTask={workspace.actions.deleteTask}
           onEditTask={ignoreTaskDialogRequest}
           workspace={workspace}
         />
