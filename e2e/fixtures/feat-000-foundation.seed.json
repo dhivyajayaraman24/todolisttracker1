@@ -1,0 +1,39 @@
+{
+  "feature_id": "FEAT-000",
+  "app_identity": "To-Do List Tracker",
+  "routes": [
+    {
+      "id": "route-preview-root",
+      "label": "Preview root",
+      "delivery": "preview",
+      "path": "/"
+    },
+    {
+      "id": "route-static-nested-base",
+      "label": "Nested static base",
+      "delivery": "static",
+      "path": "/todo-list-tracker/"
+    },
+    {
+      "id": "route-static-nested-dashboard",
+      "label": "Nested static dashboard hash link",
+      "delivery": "static",
+      "path": "/todo-list-tracker/#/dashboard"
+    }
+  ],
+  "fac_route_map": [
+    {
+      "fac_id": "FAC-001",
+      "route_ids": [
+        "route-preview-root"
+      ]
+    },
+    {
+      "fac_id": "FAC-002",
+      "route_ids": [
+        "route-static-nested-base",
+        "route-static-nested-dashboard"
+      ]
+    }
+  ]
+}
