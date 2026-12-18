@@ -37,7 +37,8 @@ describe('static React preview scaffold', () => {
     expect(mainSource).toContain("import { StrictMode } from 'react';");
     expect(mainSource).toContain("import { createRoot } from 'react-dom/client';");
     expect(mainSource).toContain("document.getElementById('root')");
-    expect(markup).toContain('<h1>To-Do List Tracker</h1>');
+    expect(markup).toContain('To-Do List Tracker');
+    expect(markup).toContain('Sign in');
   });
 
   /**
